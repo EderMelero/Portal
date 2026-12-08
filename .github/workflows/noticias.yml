@@ -1,8 +1,8 @@
 name: Atualizar notícias
 on:
   schedule:
-    - cron: "0 9 * * *"   # todo dia às 9h UTC (6h em Brasília)
-  workflow_dispatch:       # permite rodar na mão
+    - cron: "0 9 * * *"
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install googlenewsdecoder
       - run: python atualizar_noticias.py
       - run: |
           git config user.name "robo-noticias"
