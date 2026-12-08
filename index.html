@@ -65,8 +65,7 @@ th:first-child,td:first-child{text-align:left}
 <nav id="nav" aria-label="Menu principal"></nav>
 <main id="app"></main>
 
-<script>
-/* ===== Menu: para adicionar uma opção nova, inclua uma linha aqui e uma função em VIEWS ===== */
+<script>/* ===== Menu: para adicionar uma opção nova, inclua uma linha aqui e uma função em VIEWS ===== */
 const MENU = [
   {id:'home',  t:'Início',                 d:'Notícias e previsão do tempo'},
   {id:'cal',   t:'Desinfecção do barracão',d:'Dosagem de cal'},
@@ -92,4 +91,117 @@ const fmt = (v,d=2) => v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximum
 const campo = (id,rot,ph,dica='') => `<label>${rot}<input id="${id}" type="number" inputmode="decimal" step="any" placeholder="${ph}">${dica?`<span class="dica">${dica}</span>`:''}</label>`;
 const kv = (k,v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 const titulo = (t,s) => `<h2 class="t">${t}</h2><p class="sub">${s}</p>`;
-const botoes = (calc,limpar) => `<div class="btns"><button class="p" onclick="${calc}()">Calcular</button><button class="s" onclick="${limpar}()">Limpar</button>
+const botoes = (calc,limpar) => `<div class="btns"><button class="p" onclick="${calc}()">Calcular</button><button class="s" onclick="${limpar}()">Limpar</button></div>`;
+const saida = h => { $('#res').innerHTML = h; $('#res').scrollIntoView({behavior:'smooth',block:'nearest'}); };
+
+/* ===== Telas ===== */
+const VIEWS = {
+  home(){
+    $('#app').innerHTML = titulo('Início','Previsão do tempo e notícias do mercado do frango') +
+      `<div class="card"><b>Previsão da semana</b><div id="clima" class="vazio" style="margin-top:10px">Buscando sua localização…</div></div>
+       <div class="card"><b>Notícias do mercado do frango</b><div id="noticias" class="vazio" style="margin-top:6px">Carregando…</div></div>`;
+    clima(); noticias();
+  },
+  cal(){
+    $('#app').innerHTML = titulo('Dosagem de cal','Quantidade de cal para a desinfecção do núcleo') +
+      `<div class="card">${campo('m','Metragem do aviário (m²)','Ex: 1200')}
+       ${campo('qa','Quantidade de aviários no núcleo','Ex: 4')}
+       ${campo('ac','Altura da cama (metros)','Ex: 0.10','Em metros: 0.10 = 10 cm')}
+       ${botoes('calcCal','limparCal')}</div><div id="res"></div>`;
+  },
+  med(a){
+    if(!a || !MEDS[a]){
+      $('#app').innerHTML = titulo('Medicamentos','Escolha o medicamento para calcular') +
+        `<div class="card lista">${Object.entries(MEDS).map(([k,m])=>`<a class="item" href="#med/${k}"><span>${m.nome}<small>1 ${m.un} para ${m.kg.toLocaleString('pt-BR')} kg de peso vivo</small></span><span>›</span></a>`).join('')}</div>`;
+      return;
+    }
+    const m = MEDS[a];
+    $('#app').innerHTML = titulo(m.nome,`1 ${m.un} para ${m.kg.toLocaleString('pt-BR')} kg de peso vivo`) +
+      `<div class="card">${campo('av','Número de aves alojadas','Ex: 25000')}
+       ${campo('mo','Mortalidade (quantidade)','Ex: 150')}
+       ${campo('pm','Peso médio por ave (kg)','Ex: 1.5')}
+       <label>Tempo de medicação<select id="di"><option value="5">5 dias</option><option value="7">7 dias</option></select></label>
+       ${botoes('calcMed','limparMed')}</div><div id="res"></div>
+       <p><a href="#med">‹ Escolher outro medicamento</a></p>`;
+  },
+  fat(){
+    $('#app').innerHTML = titulo('Fatores de ganho','Peso esperado dos pintinhos até os 42 dias') +
+      `<div class="card">${campo('pi','Peso inicial do pintinho (g)','Ex: 45')}${botoes('calcFat','limparFat')}</div><div id="res"></div>`;
+  },
+  vent(){
+    $('#app').innerHTML = titulo('Ventilação em túnel','Em quantos segundos o ar do galpão é renovado') +
+      `<div class="card">${campo('cp','Comprimento do galpão (m)','Ex: 150')}
+       ${campo('vv','Velocidade média do vento (m/s)','Ex: 2')}
+       ${botoes('calcVent','limparVent')}</div><div id="res"></div>`;
+  }
+};/* ===== Cálculos (mesmas fórmulas dos seus apps) ===== */
+function calcCal(){
+  const m=num('m'), qa=num('qa'), ac=num('ac');
+  if([m,qa,ac].some(isNaN)) return saida('<div class="card">Preencha os três campos.</div>');
+  const vol=m*ac, porAv=vol*3.28, nucleo=porAv*qa, sacosNuc=nucleo/20, mureta=qa*15;
+  const totSacos=Math.ceil(sacosNuc+mureta), totKg=nucleo+mureta*20;
+  saida(`<div class="card">${kv('Volume',fmt(vol)+' m³')}${kv('Peso por aviário',fmt(porAv)+' kg')}${kv('Peso total do núcleo',fmt(nucleo)+' kg')}${kv('Sacos (núcleo)',Math.ceil(sacosNuc))}${kv('Adicional mureta','+'+mureta+' sacos')}${kv('Total em quilos',fmt(totKg)+' kg')}
+    <div class="destaque">Total de sacos necessários<b>${totSacos}</b>sacos de 20 kg (núcleo + mureta)</div></div>`);
+}
+function calcMed(){
+  const m=MEDS[location.hash.split('/')[1]], av=num('av'), mo=num('mo')||0, pm=num('pm'), di=parseInt($('#di').value);
+  if(isNaN(av)||isNaN(pm)) return saida('<div class="card">Informe as aves alojadas e o peso médio.</div>');
+  const at=av-mo, pv=at*pm, dia=pv/m.kg, tot=dia*di;
+  saida(`<div class="card">${kv('População atual',at.toLocaleString('pt-BR')+' aves')}${kv('Peso vivo total',fmt(pv)+' kg')}${kv('Necessidade diária',fmt(dia)+' '+m.pl)}
+    <div class="destaque">Total para ${di} dias<b>${fmt(tot)}</b>${m.pl}</div></div>`);
+}
+function calcFat(){
+  const p=num('pi'); if(isNaN(p)||p<=0) return saida('<div class="card">Informe o peso inicial.</div>');
+  const calc=f=>{const d7=p*f.d7,d14=d7*f.d14,d21=d14*f.d21,d28=d21*f.d28,d35=d28*f.d35,d42=d35*f.d42;
+    return [['Inicial',p],['4 dias',p*f.d4],['7 dias',d7],['14 dias',d14],['21 dias',d21],['28 dias',d28],['35 dias',d35],['42 dias',d42]];};
+  const M=calc(FATORES.macho), F=calc(FATORES.femea);
+  saida(`<div class="card"><table><tr><th>Idade</th><th>Macho</th><th>Fêmea</th></tr>${M.map((l,i)=>`<tr><td>${l[0]}</td><td><b>${Math.ceil(l[1])} g</b></td><td><b>${Math.ceil(F[i][1])} g</b></td></tr>`).join('')}</table></div>`);
+}
+function calcVent(){
+  const c=num('cp'), v=num('vv');
+  if(isNaN(c)||isNaN(v)||v<=0||c<=0) return saida('<div class="card">Informe o comprimento e a velocidade do vento (maior que zero).</div>');
+  saida(`<div class="card"><div class="destaque">O ar é renovado a cada<b>${fmt(c/v,0)} s</b>${fmt(c,0)} m ÷ ${fmt(v)} m/s</div></div>`);
+}
+const limpar = ids => () => { ids.forEach(i=>$('#'+i).value=''); $('#res').innerHTML=''; };
+const limparCal=limpar(['m','qa','ac']), limparMed=limpar(['av','mo','pm']), limparFat=limpar(['pi']), limparVent=limpar(['cp','vv']);
+
+/* ===== Previsão do tempo (Open-Meteo, sem chave) ===== */
+const icone = c => c===0?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':'⛈️';
+function clima(){
+  const el=$('#clima');
+  if(!navigator.geolocation){ el.textContent='Este aparelho não permite descobrir a localização.'; return; }
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const {latitude:la,longitude:lo}=pos.coords;
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`);
+      const d=(await r.json()).daily;
+      el.className='';
+      el.innerHTML=`<div class="dias">${d.time.map((t,i)=>`<div>${new Date(t+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'})}<span>${icone(d.weathercode[i])}</span><b>${Math.round(d.temperature_2m_max[i])}°</b>${Math.round(d.temperature_2m_min[i])}°<br>💧${d.precipitation_probability_max[i]}%</div>`).join('')}</div>`;
+    }catch(e){ el.textContent='Não foi possível carregar a previsão. Verifique a internet.'; }
+  },()=>{ el.textContent='Permita o acesso à localização no navegador para ver a previsão da sua região.'; },{timeout:10000});
+}
+
+/* ===== Notícias: lê o arquivo noticias.json (atualizado todo dia) ===== */
+async function noticias(){
+  const el=$('#noticias');
+  try{
+    const r=await fetch('noticias.json?'+new Date().toISOString().slice(0,10)); if(!r.ok) throw 0;
+    const l=await r.json(); if(!l.length) throw 0;
+    el.className=''; el.innerHTML=l.slice(0,8).map(n=>`<a class="noticia" href="${n.link}" target="_blank" rel="noopener">${n.imagem?`<img src="${n.imagem}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span>${n.titulo}<br><small>${n.fonte||''} ${n.data||''}</small></span></a>`).join('');
+  }catch(e){ el.textContent='As notícias aparecem aqui assim que o arquivo noticias.json for configurado.'; }
+}
+
+/* ===== Menu e rotas ===== */
+function menu(ativo){
+  $('#nav').innerHTML='<h2>O que você quer fazer?</h2>'+MENU.map(m=>`<a href="#${m.id}" class="${m.id===ativo?'on':''}">${m.t}<small>${m.d}</small></a>`).join('');
+}
+function abrir(v){ $('#nav').classList.toggle('open',v); $('#veu').classList.toggle('open',v); }
+function rota(){
+  const [v,a]=(location.hash.slice(1)||'home').split('/');
+  (VIEWS[v]||VIEWS.home)(a); menu(VIEWS[v]?v:'home'); abrir(false); window.scrollTo(0,0);
+}
+$('#bm').onclick=()=>abrir(true); $('#veu').onclick=()=>abrir(false);
+addEventListener('hashchange',rota); rota();
+</script>
+</body>
+</html>
