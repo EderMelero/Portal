@@ -1,5 +1,11 @@
 [
  {
+  "titulo": "Mercado Agro Brasil: café arábica sobe e soja recua",
+  "fonte": "Vitória News",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdDk3TmxXd0ljOFU3MGN3cGNJOWxSVENBUEpac3ZTcFUwMVVjMTVEY19Zbk1MMHVhWnNBYThNTnh3OUhKOTgyRnE5Unhtb2pNcC1HNVNiRFB2eERPYXZjRjY5SE5HTy1WaWp0Rk1waFVvR1NQR0d6c29pd3pOSGNpa3RlZw?oc=5",
+  "data": "08/12"
+ },
+ {
   "titulo": "Exportações de frango do Brasil crescem 11,8% até novembro e superam todo o volume de 2025",
   "fonte": "Portal do Agronegócio",
   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOT2FGVzBCNjg3UFpfTVpvRm1pNEg3b2RfZm95b1JXamZBTUliLTBvSmZ5eWdWWkZZMk8xbE9leFdwcGROeXpXTkJKOFJHbmw1aWdaUXVjOGFJZndMMUFMUjlwbVV5YXczcC1TaW1TUmdjRU9WUWlVRnA0ODRETXdUNFRIdFpENVUwMUhmakJfNkdabTFtaWVBdHY1eHVPQUhwLVUtZ3N1alNtQXFhMnp4blJHcFAwVkN6Wk9HQ0cySmpVWDJ5UW9SWEw4aEtmbEFNb2VyY0dDUWRlbGhfbUVhRzJvMFk3SDd0RzdLSHRn?oc=5",
@@ -18,9 +24,9 @@
   "data": "07/12"
  },
  {
-  "titulo": "Brasil exporta mais frango em 11 meses do que em todo 2025; veja os maiores compradores",
-  "fonte": "avozdocampo.com",
-  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeWM5SGo1N1p2R2ktaUhpNDY5WEhVN21UOFhMWkw0R1c0Sk9kNkZzQkRfT1plNW5PeHg5TWl2ejRCSWJQYzM4aHVFbDRMUUdmSVRqRHJRN3NnTTJQTkxFeHJucGhqYUNlT1Y3cjJtLWhRWUtCVktpN3M4MUdBT1NTRm1tMWQ4WEdXd2w3U3dUYm04NkYyVk85SFJuT3BIMmRHaXBwemZUZXp4R0ZlTi1aQzlFZnI1REdib2F0Mw?oc=5",
+  "titulo": "Boi gordo bate recorde real em 2026, enquanto preços de suínos, frango e ovos recuam",
+  "fonte": "RADAR DIGITAL BRASÍLIA",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQeUdKZ1V0bkFZNUFTTTFNVXFmeEpGWjIybmVMRnJiZmxyXzN4X0NGWWVfTGhabG9uTXd6d0NjSlpEVUEtMjVFSjBXLWxCUmRTNFZFWFBVZzNzZ3UxbHEteU0yY1FJU1JXekdCMGFlaTUza0dVUzNuVFFpWGgyakNCSjhISFhwQmVfcS1SWmFnYl9TSnhfX2lIazBDMTQ0RW5QQVBJOXcxR01rTlBnWUVoakpZOGJZNWk1N3otaHg2dnAzclQzaXNPWENTQQ?oc=5",
   "data": "07/12"
  },
  {
@@ -36,6 +42,12 @@
   "data": "07/12"
  },
  {
+  "titulo": "Frango brasileiro supera exportações de 2025 antes do fim do ano, mas custos e acesso à UE desafiam setor",
+  "fonte": "aviNews",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5rcFg3MEdmSHBoNkNEOWxvcmh1eUYwUTl3M0NPdjJqLWJVZHdRZTNheWRSUk1NclFoWERvbzNEQTVyd0JhSHdmWEVuTVpnX1lXUDdTbDN0UzZhSkhGcWhabVFZNHhOeUc0VzloTThkVU5WUQ?oc=5",
+  "data": "07/12"
+ },
+ {
   "titulo": "Exportações de carne de frango superam volume de 2025",
   "fonte": "aviNews",
   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1kOTYxYWxMY1NiNGMwZUtkNGUtNmJYRkI5dmJiVTlqaE91TDM2aXFKZXk0NVYzX0J0TWh4Unc4Z2QxZHVJa3hWS2xFeDlBdlR2Nk0xWF8yR051dzhyTVBvQUE3SXFKS3pBMjhjNU1RanhkRWM5ZG9B?oc=5",
@@ -45,18 +57,6 @@
   "titulo": "Suinocultura enfrenta queda de 42,8% na cotação anual",
   "fonte": "Feed&Food",
   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBBZEpDd0NKQ25PMUk5cEt4MDl3LTFxTHE3REl5NWJ4TGJWT0h6Z2pvcl84QnNMMTBFN1psVDV4cC10ZmJEYUJ4Qll4eDBxc2ZLSjZxTEhUNnN0dFZlRWJKLXpTcGtYS1h0RW9QbGdQNHlzckxoTGhaZEs2enpmZWc?oc=5",
-  "data": "07/12"
- },
- {
-  "titulo": "Comitê que pode liberar exportação de frango brasileiro à UE se reúne amanhã (8)",
-  "fonte": "Movimento Econômico",
-  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRnRVMUl3TnlscnFqWWc2MXRoU1REaUkyRlloeWJYWHprdWtYaVZHUF84YUFONHNiakNQZE9RWGE0WnBNNDlwTkxZVnJwVXZDSWx2TnpJNUo5ZHFfdmRtYzVqYl8tVWRVRUVfcGt5X2cwY3FURkY4Qlp3eEYwNzktVmVGUWdkdGs0WE9RV21aNEhvV2UxLXd5TzVRU0MzT2l2RVpERzFSNlV4enpPVXluZUFmNE5QdVBxZms1S2toVmw2bmNQbUNUS3lfRkIzWTVyRUE?oc=5",
-  "data": "07/12"
- },
- {
-  "titulo": "Frango avança nas exportações e supera volume de todo o ano passado",
-  "fonte": "Agronews",
-  "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE53RTN5RUdIdTlUYWFrVU5tSjJuT3VUQUxwSTQxTTQxZlJ4ZEthX240UXBHVGZuRzVxZENybGx5YkdTNFg1SHEzeWxxdU5kUXdSR3RvamhTVDUtSkVFQ0NBenpmNzZ4OUlKOVpUekg0ZnZXZkZt?oc=5",
   "data": "07/12"
  }
 ]
