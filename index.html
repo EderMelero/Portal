@@ -154,7 +154,6 @@ function calcFat(){
   const L=[['Inicial',p],['4 dias',p*f.d4],['7 dias',d7],['14 dias',d14],['21 dias',d21],['28 dias',d28],['35 dias',d35],['42 dias',d42]];
   saida(`<div class="card"><table><tr><th>Idade</th><th>Peso esperado</th></tr>${L.map(l=>`<tr><td>${l[0]}</td><td><b>${Math.ceil(l[1])} g</b></td></tr>`).join('')}</table></div>`);
 }
-}
 function calcVent(){
   const c=num('cp'), v=num('vv');
   if(isNaN(c)||isNaN(v)||v<=0||c<=0) return saida('<div class="card">Informe o comprimento e a velocidade do vento (maior que zero).</div>');
