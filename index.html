@@ -151,10 +151,10 @@ function calcMed(){
 }
 function calcFat(){
   const p=num('pi'); if(isNaN(p)||p<=0) return saida('<div class="card">Informe o peso inicial.</div>');
-  const calc=f=>{const d7=p*f.d7,d14=d7*f.d14,d21=d14*f.d21,d28=d21*f.d28,d35=d28*f.d35,d42=d35*f.d42;
-    return [['Inicial',p],['4 dias',p*f.d4],['7 dias',d7],['14 dias',d14],['21 dias',d21],['28 dias',d28],['35 dias',d35],['42 dias',d42]];};
-  const M=calc(FATORES.macho), F=calc(FATORES.femea);
-  saida(`<div class="card"><table><tr><th>Idade</th><th>Macho</th><th>Fêmea</th></tr>${M.map((l,i)=>`<tr><td>${l[0]}</td><td><b>${Math.ceil(l[1])} g</b></td><td><b>${Math.ceil(F[i][1])} g</b></td></tr>`).join('')}</table></div>`);
+  const f=FATORES, d7=p*f.d7, d14=d7*f.d14, d21=d14*f.d21, d28=d21*f.d28, d35=d28*f.d35, d42=d35*f.d42;
+  const L=[['Inicial',p],['4 dias',p*f.d4],['7 dias',d7],['14 dias',d14],['21 dias',d21],['28 dias',d28],['35 dias',d35],['42 dias',d42]];
+  saida(`<div class="card"><table><tr><th>Idade</th><th>Peso esperado</th></tr>${L.map(l=>`<tr><td>${l[0]}</td><td><b>${Math.ceil(l[1])} g</b></td></tr>`).join('')}</table></div>`);
+}
 }
 function calcVent(){
   const c=num('cp'), v=num('vv');
