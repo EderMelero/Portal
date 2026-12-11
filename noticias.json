@@ -1,31 +1,45 @@
 [
  {
-  "titulo": "Carne de frango",
-  "fonte": "Diário da Região",
-  "link": "https://www.diariodaregiao.com.br/m/carne-de-frango.1796265040819",
-  "imagem": "http://www.bing.com/th?id=ONUT.72FfNJBpCJX1R4kW5w3tXQ&pid=News",
-  "data": "09/12"
+  "titulo": "ApexBrasil cobra decisão da União Europeia sobre exportações de frango e mel",
+  "fonte": "radardigitalbrasilia",
+  "link": "https://radardigitalbrasilia.com.br/agronegocio/apexbrasil-cobra-decisao-da-uniao-europeia-sobre-exportacoes-de-frango-e-mel/",
+  "imagem": "http://www.bing.com/th?id=ONUT.8sL8QeqMNsnSxmgd1QzqpA&pid=News",
+  "data": "10/12"
  },
  {
-  "titulo": "Brasil acusa União Europeia de protecionismo e avalia reação à restrição à carne de frango e ao mel",
-  "fonte": "g1",
-  "link": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/09/brasil-reage-a-decisao-da-ue-de-manter-restricao-a-carne-de-frango-e-ao-mel-brasileiros-e-ameaca-tomar-medidas.ghtml",
+  "titulo": "Frango de Santa Catarina: setor cobra revisão das restrições da União Europeia",
+  "fonte": "portaldoagronegocio",
+  "link": "https://www.portaldoagronegocio.com.br/pecuaria/avicultura/noticias/frango-de-santa-catarina-setor-cobra-revisao-das-restricoes-da-uniao-europeia",
   "imagem": "",
-  "data": "09/12"
+  "data": "10/12"
  },
  {
-  "titulo": "UE leva impasse sobre frango brasileiro para comitê de apelação em janeiro",
+  "titulo": "Exportações de frango podem atingir 6 milhões de toneladas em 2027, projeta ABPA",
+  "fonte": "portaldoagronegocio",
+  "link": "https://www.portaldoagronegocio.com.br/pecuaria/avicultura/noticias/exportacoes-de-frango-podem-atingir-6-milhoes-de-toneladas-em-2027-projeta-abpa",
+  "imagem": "http://www.bing.com/th?id=ONUT.0U29skWQtEyluPdB2OfBsw&pid=News",
+  "data": "10/12"
+ },
+ {
+  "titulo": "Sindiavipar questiona adiamento da liberação da carne de frango brasileira na União Europeia",
   "fonte": "O Presente Rural",
-  "link": "https://opresenterural.com.br/ue-leva-impasse-sobre-frango-brasileiro-para-comite-de-apelacao-em-janeiro/",
-  "imagem": "http://www.bing.com/th?id=ONUT.IT8fW5doymrFe1NUITbb_w&pid=News",
-  "data": "09/12"
+  "link": "https://opresenterural.com.br/sindiavipar-questiona-adiamento-da-liberacao-da-carne-de-frango-brasileira-na-uniao-europeia/",
+  "imagem": "http://www.bing.com/th?id=ONUT.nJcowOCpr8NeugdtCiiUQA&pid=News",
+  "data": "10/12"
  },
  {
-  "titulo": "ABPA: produção de carne de frango pode crescer até 5,6% em 2026",
-  "fonte": "CompreRural",
-  "link": "https://www.comprerural.com/abpa-producao-de-carne-de-frango-pode-crescer-ate-56-em-2026/",
-  "imagem": "http://www.bing.com/th?id=ONUT.iWtqSAaULTq6m5ZrfVi7bg&pid=News",
-  "data": "09/12"
+  "titulo": "Brasil contesta decisão europeia sobre exportação de carne de frango",
+  "fonte": "O Presente Rural",
+  "link": "https://opresenterural.com.br/brasil-contesta-decisao-europeia-sobre-exportacao-de-carne-de-frango/",
+  "imagem": "http://www.bing.com/th?id=ONUT.8JEa38STGBMTKO2mqG37_Q&pid=News",
+  "data": "10/12"
+ },
+ {
+  "titulo": "Exportação de frango deve crescer 10% neste ano",
+  "fonte": "Globo Rural",
+  "link": "https://globorural.globo.com/pecuaria/noticia/2026/12/exportacao-de-frango-deve-crescer-10percent-neste-ano.ghtml",
+  "imagem": "http://www.bing.com/th?id=ONUT.XxPfTC61w7CJYo5JCc5FEg&pid=News",
+  "data": "10/12"
  },
  {
   "titulo": "Exportação de frango deve ser 10% maior em 2026; embarques de carne suína devem crescer 4%",
@@ -42,31 +56,17 @@
   "data": "09/12"
  },
  {
+  "titulo": "UE não chega a acordo sobre retomada das exportações de frango do Brasil e adia decisão para 2027",
+  "fonte": "O GLOBO",
+  "link": "https://oglobo.globo.com/economia/noticia/2026/12/09/comite-da-ue-rejeita-retomada-de-exportacao-de-frango-brasileiro-para-o-bloco.ghtml",
+  "imagem": "",
+  "data": "09/12"
+ },
+ {
   "titulo": "UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027",
   "fonte": "g1",
   "link": "https://g1.globo.com/economia/agronegocios/noticia/2026/12/09/ue-nao-aprova-proposta-de-reabilitar-frango-do-brasil-decisao-vai-a-comite-em-2027.ghtml",
   "imagem": "",
   "data": "09/12"
- },
- {
-  "titulo": "Frango brasileiro fatura mais no exterior, mas perde valor dentro da granja",
-  "fonte": "O Presente Rural",
-  "link": "https://opresenterural.com.br/frango-brasileiro-fatura-mais-no-exterior-mas-perde-valor-dentro-da-granja/",
-  "imagem": "",
-  "data": "09/12"
- },
- {
-  "titulo": "UE adia votação sobre retomada de importações de frango e mel do Brasil",
-  "fonte": "Metrópoles",
-  "link": "https://www.metropoles.com/mundo/ue-adia-votacao-sobre-retomada-de-importacoes-de-frango-e-mel-do-brasil",
-  "imagem": "http://www.bing.com/th?id=ONUT.KneWDhs8ZiRct5YHBIFlTQ&pid=News",
-  "data": "09/12"
- },
- {
-  "titulo": "Debate sobre reabertura do mercado europeu gera expectativa a produtores de frango e mel após prejuízos em SP",
-  "fonte": "g1",
-  "link": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/08/debate-sobre-reabertura-do-mercado-europeu-gera-expectativa-a-produtores-de-frango-e-mel-apos-prejuizos-em-sp.ghtml",
-  "imagem": "http://www.bing.com/th?id=ONUT.NnrJlknoMb9PeT4CO8v1jw&pid=News",
-  "data": "08/12"
  }
 ]
