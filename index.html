@@ -68,7 +68,7 @@ th:first-child,td:first-child{text-align:left}
 <script>/* ===== Menu: para adicionar uma opção nova, inclua uma linha aqui e uma função em VIEWS ===== */
 const MENU = [
   {id:'home',  t:'Início',                 d:'Notícias e previsão do tempo'},
-  {id:'cal',   t:'Desinfecção do barracão',d:'Dosagem de cal'},
+  {id:'des',   t:'Desinfecção do barracão',d:'Cal, Virkon, formol e outros'},
   {id:'med',   t:'Medicamentos',           d:'Dosagem para o tratamento'},
   {id:'fat',   t:'Fatores',                d:'Peso esperado dos pintinhos'},
   {id:'vent',  t:'Ventilação',             d:'Tempo de renovação do ar'}
@@ -80,8 +80,7 @@ const MEDS = {
   trimeclor:{nome:'Trimeclor 75',kg:2500,un:'pacote',pl:'pacotes'},
   bromesol:{nome:'Bromesol',kg:10000,un:'litro',pl:'litros'}
 };
-
- const FATORES = {d4:2.8,d7:4.8,d14:2.55,d21:2.06,d28:1.67,d35:1.47,d42:1.34};
+const FATORES = {d4:2.8,d7:4.8,d14:2.55,d21:2.06,d28:1.67,d35:1.47,d42:1.34};
 
 const $ = s => document.querySelector(s);
 const num = id => parseFloat(($('#'+id).value||'').replace(',','.'));
@@ -132,7 +131,34 @@ const VIEWS = {
        ${campo('vv','Velocidade média do vento (m/s)','Ex: 2')}
        ${botoes('calcVent','limparVent')}</div><div id="res"></div>`;
   }
-};/* ===== Cálculos (mesmas fórmulas dos seus apps) ===== */
+};
+
+/* ===== Desinfecção: produtos (dose = quantidade por m²; null = ainda não confirmada) ===== */
+const DESINF = {
+  virkonpo:{nome:'Virkon pó',un:'kg',dose:null},
+  virkonliq:{nome:'Virkon líquido',un:'litros',dose:null},
+  formol:{nome:'Formol',un:'litros',dose:null},
+  soda:{nome:'Soda',un:'kg',dose:null},
+  colosso:{nome:'Colosso',un:'litros',dose:null},
+  vetancid:{nome:'Vetancid',un:'litros',dose:null}
+};
+VIEWS.des = function(a){
+  if(a && DESINF[a]){
+    const p = DESINF[a];
+    $('#app').innerHTML = titulo(p.nome, p.dose==null ? 'Dosagem ainda não cadastrada' : 'Dose: '+p.dose+' '+p.un+' por m²') +
+      `<div class="card">${campo('m','Metragem do aviário (m²)','Ex: 1200')}${campo('qa','Quantidade de aviários','Ex: 4')}${botoes('calcDes','limparDes')}</div><div id="res"></div><p><a href="#des">‹ Voltar à desinfecção</a></p>`;
+    return;
+  }
+  $('#app').innerHTML = titulo('Desinfecção do barracão','Escolha o produto') +
+    `<div class="card lista"><a class="item" href="#cal"><span>Cal<small>Dosagem de cal por aviário</small></span><span>›</span></a>${Object.entries(DESINF).map(([k,p])=>`<a class="item" href="#des/${k}"><span>${p.nome}<small>${p.dose==null?'Dosagem a confirmar':p.dose+' '+p.un+' por m²'}</small></span><span>›</span></a>`).join('')}</div>`;
+};
+function calcDes(){
+  const p=DESINF[location.hash.split('/')[1]], m=num('m'), qa=num('qa');
+  if(p.dose==null) return saida('<div class="card">A dosagem deste produto ainda não foi cadastrada.</div>');
+  if(isNaN(m)||isNaN(qa)) return saida('<div class="card">Preencha a metragem e a quantidade de aviários.</div>');
+  saida(`<div class="card"><div class="destaque">Total de ${p.nome}<b>${fmt(m*qa*p.dose)}</b>${p.un}</div></div>`);
+}
+function limparDes(){ ['m','qa'].forEach(i=>$('#'+i).value=''); $('#res').innerHTML=''; }/* ===== Cálculos (mesmas fórmulas dos seus apps) ===== */
 function calcCal(){
   const m=num('m'), qa=num('qa'), ac=num('ac');
   if([m,qa,ac].some(isNaN)) return saida('<div class="card">Preencha os três campos.</div>');
