@@ -1,10 +1,24 @@
 [
  {
-  "titulo": "Frango vivo cai 5,66% em São Paulo com oferta alta e demanda fraca",
-  "fonte": "O Cafezinho",
-  "link": "https://www.ocafezinho.com/2026-12-19/frango-vivo-cai-566-em-sao-paulo-com-oferta-alta-e-demanda-fraca/",
-  "imagem": "http://www.bing.com/th?id=ONUT.RZY0J0QgHcOfpolW4ZUmmQ&pid=News",
-  "data": "19/12"
+  "titulo": "Exportações de frango caem 13% em novembro e atingem menor volume de 2026",
+  "fonte": "portaldoagronegocio",
+  "link": "https://www.portaldoagronegocio.com.br/pecuaria/avicultura/noticias/exportacoes-de-frango-caem-13-em-novembro-e-atingem-menor-volume-de-2026",
+  "imagem": "http://www.bing.com/th?id=ONUT.YkTiXm2ZEMDYfmLCX_lfvg&pid=News",
+  "data": "21/12"
+ },
+ {
+  "titulo": "Exportações de carne de frango crescem 12,7% até outubro",
+  "fonte": "aciara.com.br",
+  "link": "https://aciara.com.br/exportacoes-de-carne-de-frango-crescem-12-7-ate-outubro/",
+  "imagem": "http://www.bing.com/th?id=ONUT.8hFJlJJsfG_BB1yBBFZt5w&pid=News",
+  "data": "21/12"
+ },
+ {
+  "titulo": "As boas notícias de 2026: avicultura amplia exportações e reforça base tecnológica",
+  "fonte": "feedfood",
+  "link": "https://feedfood.com.br/as-boas-noticias-de-2026-avicultura-amplia-exportacoes-e-reforca-base-tecnologica/",
+  "imagem": "http://www.bing.com/th?id=ONUT._9osNd_5s791TIVjYB0Rgg&pid=News",
+  "data": "20/12"
  },
  {
   "titulo": "Preço do frango cai em dezembro e ganha competitividade frente à carne bovina",
@@ -53,20 +67,6 @@
   "fonte": "Safras & Mercado",
   "link": "https://safras.com.br/ambiente-da-carne-de-frango-segue-fragilizado-na-reta-final-de-2026-principal-queda-e-em-sao-paulo/",
   "imagem": "http://www.bing.com/th?id=ONUT.z_LMXdGo6NzKrp5g4DWS4g&pid=News",
-  "data": "18/12"
- },
- {
-  "titulo": "Preço do frango cai em dezembro e produção recorde de ovos pressiona mercado avícola brasileiro",
-  "fonte": "portaldoagronegocio",
-  "link": "https://www.portaldoagronegocio.com.br/pecuaria/avicultura/noticias/preco-do-frango-cai-em-dezembro-e-producao-recorde-de-ovos-pressiona-mercado-avicola-brasileiro",
-  "imagem": "http://www.bing.com/th?id=ONUT.O6SJ9nx61XYzxiJpETR-tg&pid=News",
-  "data": "18/12"
- },
- {
-  "titulo": "Preço do frango recua com demanda enfraquecida",
-  "fonte": "Canal Rural",
-  "link": "https://www.canalrural.com.br/aves-e-suinos/preco-do-frango-recua-com-demanda-enfraquecida/",
-  "imagem": "http://www.bing.com/th?id=ONUT.2Ip5FLu3NxDiamm657SWig&pid=News",
   "data": "18/12"
  }
 ]
